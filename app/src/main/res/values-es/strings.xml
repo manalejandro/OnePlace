@@ -1,0 +1,42 @@
+<resources>
+    <string name="app_name">OnePlace</string>
+    <string name="app_slogan">Un lugar, donde nacen las flores</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="save_location_btn">Guardar mi ubicación</string>
+    <string name="saving_location">Guardando ubicación…</string>
+    <string name="location_saved">¡Ubicación guardada!</string>
+    <string name="error_location">No se pudo obtener la ubicación. Comprueba el GPS y los permisos.</string>
+    <string name="label_hint">Añadir etiqueta (opcional)</string>
+    <string name="address_label">Dirección</string>
+    <string name="coordinates_label">Coordenadas</string>
+    <string name="saved_on">Guardado el</string>
+    <string name="navigate_btn">Navegar</string>
+    <string name="delete_btn">Eliminar</string>
+    <string name="empty_history">No hay ubicaciones guardadas</string>
+    <string name="empty_history_sub">Pulsa el botón para guardar tu primera ubicación</string>
+    <string name="language_title">Idioma</string>
+    <string name="sound_effects">Efectos de sonido</string>
+    <string name="sound_description">Reproducir sonidos al guardar y llegar</string>
+    <string name="exit_title">¿Salir de OnePlace?</string>
+    <string name="exit_message">¿Estás seguro de que deseas salir?</string>
+    <string name="exit_confirm">Salir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete_confirm_title">¿Eliminar ubicación?</string>
+    <string name="delete_confirm_message">Esta ubicación se eliminará permanentemente.</string>
+    <string name="delete_confirm">Eliminar</string>
+    <string name="permission_required">Permiso de ubicación requerido</string>
+    <string name="permission_message">OnePlace necesita permiso de ubicación para guardar tu posición actual.</string>
+    <string name="grant_permission">Conceder permiso</string>
+    <string name="app_version">Versión</string>
+    <string name="detail_title">Detalles de la ubicación</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_zh">中文</string>
+    <string name="current_location_title">Ubicación actual</string>
+    <string name="fetching_location">Obteniendo ubicación…</string>
+    <string name="unknown_address">Dirección desconocida</string>
+    <string name="open_maps_error">Google Maps no está instalado</string>
+</resources>
+
