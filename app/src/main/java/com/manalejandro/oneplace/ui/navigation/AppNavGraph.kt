@@ -36,7 +36,7 @@ private data class BottomNavItem(
 )
 
 @Composable
-fun AppNavGraph(onRestartActivity: () -> Unit) {
+fun AppNavGraph(onRestartActivity: () -> Unit, onExitApp: () -> Unit) {
     val navController: NavHostController = rememberNavController()
 
     val homeVm: HomeViewModel = viewModel()
@@ -86,7 +86,7 @@ fun AppNavGraph(onRestartActivity: () -> Unit) {
             composable(Screen.Home.route) {
                 HomeScreen(
                     viewModel = homeVm,
-                    onExitApp = onRestartActivity
+                    onExitApp = onExitApp
                 )
             }
             composable(Screen.History.route) {

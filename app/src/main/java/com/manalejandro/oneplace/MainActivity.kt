@@ -23,7 +23,8 @@ class MainActivity : AppCompatActivity() {
         setContent {
             OnePlaceTheme {
                 AppNavGraph(
-                    onRestartActivity = { recreate() }
+                    onRestartActivity = { recreate() },
+                    onExitApp = { finish() }
                 )
             }
         }
