@@ -1,0 +1,15 @@
+OnePlace is a modern Android app that lets you save your exact GPS position with a physical address and navigate back to any saved location at any time.
+
+Features:
+- Save your current GPS coordinates with the nearest physical address using Android LocationManager + Geocoder
+- Browse all saved locations sorted by newest first
+- Navigate to any saved location with Google Maps turn-by-turn navigation
+- Add optional labels to your saved locations
+- Sound effects when saving a location and when starting navigation
+- Multi-language support: English, Español, 中文
+- Automatic dark/light theme based on system settings
+- Exit confirmation dialog to prevent accidental closure
+- Material Design 3 with Jetpack Compose
+- No internet connection required for location saving
+- No data collection or tracking
+- Works without Google Play Services

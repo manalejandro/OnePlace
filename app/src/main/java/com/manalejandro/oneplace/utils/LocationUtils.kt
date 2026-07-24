@@ -3,10 +3,13 @@ package com.manalejandro.oneplace.utils
 import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Geocoder
+import android.location.Location
+import android.location.LocationManager
 import android.os.Build
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.google.android.gms.tasks.CancellationTokenSource
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
+import java.util.function.Consumer
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.Locale
 import kotlin.coroutines.resume
@@ -22,21 +25,67 @@ object LocationUtils {
 
     @SuppressLint("MissingPermission")
     suspend fun getCurrentLocationWithAddress(context: Context): LocationData {
-        val fusedClient = LocationServices.getFusedLocationProviderClient(context)
-        val cts = CancellationTokenSource()
-
-        val location = suspendCancellableCoroutine { cont ->
-            fusedClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cts.token)
-                .addOnSuccessListener { loc ->
-                    if (loc != null) cont.resume(loc)
-                    else cont.resumeWithException(Exception("Location is null. Make sure GPS is enabled."))
-                }
-                .addOnFailureListener { cont.resumeWithException(it) }
-            cont.invokeOnCancellation { cts.cancel() }
-        }
+        val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val location = getLocationFromManager(locationManager)
 
         val address = resolveAddress(context, location.latitude, location.longitude)
         return LocationData(location.latitude, location.longitude, address)
+    }
+
+    @SuppressLint("MissingPermission")
+    private suspend fun getLocationFromManager(manager: LocationManager): Location {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return suspendCancellableCoroutine { cont ->
+                val callback = Consumer<Location?> { location ->
+                    if (location != null) cont.resume(location)
+                    else cont.resumeWithException(
+                        Exception("Location is null. Make sure GPS is enabled.")
+                    )
+                }
+                val provider = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                    LocationManager.FUSED_PROVIDER
+                else
+                    LocationManager.GPS_PROVIDER
+                try {
+                    manager.getCurrentLocation(
+                        provider,
+                        null,
+                        Handler(Looper.getMainLooper())::post,
+                        callback
+                    )
+                } catch (e: SecurityException) {
+                    cont.resumeWithException(e)
+                } catch (e: IllegalArgumentException) {
+                    cont.resumeWithException(e)
+                }
+            }
+        }
+
+        return suspendCancellableCoroutine { cont ->
+            val provider = when {
+                manager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
+                manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
+                else -> {
+                    cont.resumeWithException(Exception("No location provider available"))
+                    return@suspendCancellableCoroutine
+                }
+            }
+            val listener = object : android.location.LocationListener {
+                override fun onLocationChanged(location: Location) {
+                    manager.removeUpdates(this)
+                    cont.resume(location)
+                }
+                @Suppress("DEPRECATION")
+                override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
+                override fun onProviderEnabled(provider: String) {}
+                override fun onProviderDisabled(provider: String) {}
+            }
+            @Suppress("DEPRECATION")
+            manager.requestSingleUpdate(provider, listener, Looper.getMainLooper())
+            cont.invokeOnCancellation {
+                manager.removeUpdates(listener)
+            }
+        }
     }
 
     private suspend fun resolveAddress(context: Context, lat: Double, lon: Double): String {

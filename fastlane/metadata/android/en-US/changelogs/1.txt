@@ -1,0 +1,7 @@
+- Initial release
+- Save current GPS location with address
+- Location history with delete option
+- Navigate to saved locations via Google Maps
+- Multi-language support (EN, ES, ZH)
+- Dark/light theme
+- Sound effects

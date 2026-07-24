@@ -1,0 +1,15 @@
+OnePlace es una aplicación moderna para Android que te permite guardar tu posición GPS exacta con una dirección física y navegar de vuelta a cualquier ubicación guardada en cualquier momento.
+
+Características:
+- Guarda tus coordenadas GPS actuales con la dirección física más cercana usando LocationManager + Geocoder de Android
+- Navega por todas las ubicaciones guardadas ordenadas de más reciente a más antigua
+- Navega a cualquier ubicación guardada con Google Maps
+- Añade etiquetas opcionales a tus ubicaciones guardadas
+- Efectos de sonido al guardar una ubicación y al iniciar la navegación
+- Soporte multilingüe: English, Español, 中文
+- Tema oscuro/claro automático según la configuración del sistema
+- Diálogo de confirmación al salir para evitar cierres accidentales
+- Material Design 3 con Jetpack Compose
+- No requiere conexión a Internet para guardar ubicaciones
+- Sin recopilación de datos ni seguimiento
+- Funciona sin Google Play Services

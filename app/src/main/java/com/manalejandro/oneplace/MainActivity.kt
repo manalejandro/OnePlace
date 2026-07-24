@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
             OnePlaceTheme {
                 AppNavGraph(
                     onRestartActivity = { recreate() },
-                    onExitApp = { finish() }
+                    onExitApp = { finishAffinity() }
                 )
             }
         }

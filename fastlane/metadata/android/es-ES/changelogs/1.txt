@@ -1,0 +1,7 @@
+- Versión inicial
+- Guarda tu ubicación GPS actual con dirección
+- Historial de ubicaciones con opción de eliminar
+- Navega a ubicaciones guardadas mediante Google Maps
+- Soporte multilingüe (EN, ES, ZH)
+- Tema oscuro/claro
+- Efectos de sonido
